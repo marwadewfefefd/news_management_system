@@ -12,7 +12,7 @@ services:
       DB_HOST: db
       DB_USER: root
       DB_PASSWORD: rootpassword
-      DB_NAME: news_db
+      DB_NAME: news
     depends_on:
       db:
         condition: service_healthy
@@ -23,7 +23,7 @@ services:
     container_name: news_mysql_db
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: news_db
+      MYSQL_DATABASE: news
     ports:
       - "3306:3306"
     volumes:

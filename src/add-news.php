@@ -1,9 +1,10 @@
 <?php
     session_start();
-    include('include/header.php');
+    
     include('include/connection.php');
     if(isset($_SESSION['user_data'])!=true){
     header('location:login.php');
+    exit();
 }
     if(!$connection->connect_error){
         if(isset($_POST['add-news'])){
@@ -33,6 +34,7 @@
                         $result=$connection->query($sql);
                         if($result){
                             header('location:news.php?created=true');
+                            exit();
                         }
                         echo "<div class='alert alert-success text-center'>تم إضافة الخبر</div>";
                     }
@@ -46,6 +48,7 @@
             }
         }
     }
+    include('include/header.php');
     ?>
 
     <div class="add-cat-continer continer">

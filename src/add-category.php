@@ -1,9 +1,10 @@
 <?php
     session_start();
-    include('include/header.php');
+    
     include('include/connection.php');
     if(isset($_SESSION['user_data'])!=true){
     header('location:login.php');
+    exit();
 }
     if(!$connection->connect_error){
         if(isset($_POST['add-category'])){
@@ -19,6 +20,7 @@
             }
         }
     }
+    include('include/header.php');
     ?>
 
     <div class="add-cat-continer continer">

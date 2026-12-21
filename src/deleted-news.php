@@ -1,10 +1,12 @@
 <?php
     session_start();
-    include('include/header.php');
+    
     include('include/connection.php');
     if(isset($_SESSION['user_data'])!=true){
     header('location:login.php');
+    exit();
 }
+    include('include/header.php');
     ?>
 
 

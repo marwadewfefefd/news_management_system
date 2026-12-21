@@ -4,9 +4,7 @@ function validate_data($data){
     $data=trim($data);
     $data=htmlspecialchars($data);
     return $data;
-
 }
-
 // if ($connection->error==true){
 //     echo"connection fail";
 // }else{

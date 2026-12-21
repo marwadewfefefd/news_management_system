@@ -2,10 +2,11 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-    include('include/header.php');
+    
     include('include/connection.php');
     if(isset($_SESSION['user_data'])!=true){
     header('location:login.php');
+    exit();
 }
     if(isset($_GET['deleted'])){
         if($_GET['deleted']=='true'){
@@ -22,6 +23,7 @@ if (session_status() === PHP_SESSION_NONE) {
             echo"<div class='alert alert-success text-center'>تم إضافة الخبر بنجاح</div>";
         }
     }
+    include('include/header.php');
     ?>
 
 

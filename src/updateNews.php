@@ -1,9 +1,10 @@
 <?php
     session_start();
-    include('include/header.php');
+    
     include('include/connection.php');
     if(isset($_SESSION['user_data'])!=true){
     header('location:login.php');
+    exit();
 }
     if(!$connection->connect_error){
         // عند الضغط على زر التعديل ارسلت مع الرابط هذه البيانات 
@@ -73,6 +74,7 @@
             }
         }
     }
+    include('include/header.php');
     ?>
 
     <div class="add-cat-continer continer">
