@@ -47,7 +47,13 @@
                         echo"<div class='alert alert-danger text-center'> نوع الملف غير مسموح به</div>";
                     }
                     $newImageName=time().$imageName;//you can use also rand()
-                    $imagePath='uploads/'.$newImageName;
+                     //  إنشاء مجلد uploads تلقائيًا إذا لم يكن موجوداً ---
+                    $target_dir = __DIR__ . '/uploads/';
+                    if (!file_exists($target_dir)) {
+                        mkdir($target_dir, 0777, true);
+                    }
+                    $imagePath = $target_dir . $newImageName;
+                   // $imagePath='uploads/'.$newImageName;
                     move_uploaded_file($imageTmp,$imagePath);
                     
                     
@@ -60,6 +66,7 @@
                     $result=$connection->query($updateSql);
                     if($result){
                         header('location:news.php?updated=true');
+                        exit();
                         
                     }else{
                         echo"<div class='alert alert-danger text-center'>لم يتم التعديل</div>";

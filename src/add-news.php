@@ -7,7 +7,7 @@
     exit();
 }
     if(!$connection->connect_error){
-        if(isset($_POST['add-news'])){
+        if(isset($_POST['add-news'])){          
             $newsTitle=$_POST['news-title'];
             $newsCategory=$_POST['news-category'];
             $newsContent=$_POST['news-content'];
@@ -27,7 +27,15 @@
                     }else{
                     
                     $newImageName=time().$imageName;//you can use also rand()
-                    $imagePath='uploads/'.$newImageName;
+                    /////////////////
+                    $target_dir = __DIR__ . '/uploads/';
+                    if (!file_exists($target_dir)) {
+                        mkdir($target_dir, 0777, true);
+                    }
+                    $imagePath = $target_dir . $newImageName;
+
+                    //////////////
+                    //$imagePath='uploads/'.$newImageName;
                     //to move the image from tmp to the new folder which is uploads
                     if(move_uploaded_file($imageTmp,$imagePath)){
                         $sql="INSERT INTO `news-posts`(`post-title`, `post-content`, `post-image`, `category-id`, `user-id`, `post-status`) VALUES ('$newsTitle','$newsContent','$newImageName',$newsCategory,$newsUserId,'active') ";

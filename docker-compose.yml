@@ -8,6 +8,7 @@ services:
     container_name: news_web_app
     ports:
       - "8080:80"
+
     environment:
       DB_HOST: db
       DB_USER: root
@@ -17,6 +18,12 @@ services:
       db:
         condition: service_healthy
     restart: always
+    #PERMANENT FIX: Auto-create uploads folder & fix permissions on container startup
+    command: >
+      sh -c "mkdir -p /var/www/html/uploads &&
+             chmod -R 777 /var/www/html/uploads &&
+             apache2-foreground"
+    
 
   db:
     image: mysql:8.0
@@ -37,3 +44,7 @@ services:
 
 volumes:
   db_data:
+
+
+
+   
