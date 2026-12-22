@@ -8,7 +8,6 @@
 }
     if(!$connection->connect_error){ 
         $news_id=$_GET['id'];
-        echo $news_id;
         $sql="UPDATE `news-posts` SET `post-status`='deleted' WHERE `post-id`=$news_id";
         $result=$connection->query($sql);
         if($result){
@@ -22,10 +21,6 @@
     }
     include('include/header.php');
     ?>
-
-
-
-
 <?php
 include('include/footer.php');
 ?>
