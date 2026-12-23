@@ -18,11 +18,12 @@ services:
       db:
         condition: service_healthy
     restart: always
-    #PERMANENT FIX: Auto-create uploads folder & fix permissions on container startup
+    #PERMANENT FIX: Auto create uploads folder & fix permissions on container startup
     command: >
       sh -c "mkdir -p /var/www/html/uploads &&
-             chmod -R 777 /var/www/html/uploads &&
-             apache2-foreground"
+            chown -R www-data:www-data /var/www/html/uploads &&
+            chmod -R u+rwX,go+rX /var/www/html/uploads &&
+            apache2-foreground"
     
 
   db:
