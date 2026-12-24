@@ -9,6 +9,13 @@ services:
     ports:
       - "8080:80"
 
+    volumes:
+      - ./uploads:/var/www/html/uploads
+      # while using the vps and adding or editing news the news images will disapear after
+      # docker compose down ,it means that we lost the images of the posts 
+      # that is why i used a bind mount here since bind mount connects a file or folder on my VPS to a location inside a container
+      #i added it while working on the vps but i should have added it even when using the desktop docker i just did not realise the problem with the uploads before 
+
     environment:
       DB_HOST: db
       DB_USER: root
@@ -35,15 +42,15 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - db_data:/var/lib/mysql
-      - ./db/news.sql:/docker-entrypoint-initdb.d/news.sql
+      - db_data:/var/lib/mysql #Connect my named database storage to the MySQL container
+      - ./db/news.sql:/docker-entrypoint-initdb.d/news.sql #this is the initalization file that it used to create the database for the first time,but then the new news posts are not stored here they are stored in db_data volume
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
       timeout: 5s
       retries: 5
 
-volumes:
+volumes: #here we declare the named volumes
   db_data:
 
 
