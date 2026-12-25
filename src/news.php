@@ -68,7 +68,7 @@ if (session_status() === PHP_SESSION_NONE) {
                                 <td><?php echo $row['post-title'] ;?> </td>
                                 <td><?php echo $category_title ;?> </td>
                                 <td><?php echo $row['post-content'] ; ?> </td>
-                                <td><img src="<?php echo 'uploads/'.$row['post-image'] ; ?>" style="width:200px;height:150px;"> </td>
+                                <td><img src="<?php echo '../uploads/'.$row['post-image'] ; ?>" style="width:200px;height:150px;"> </td>
                                 <td><?php echo $row['author_name'] ;?> </td>
                                 <td><a href="updateNews.php?id=<?php echo $row['post-id'];?>&news_title=<?php echo $row['post-title'];?>&news_category=<?php echo $category_title;?>&news_image=<?php echo $row['post-image'];?>&news_content=<?php echo $row['post-content'];?>" class="btn btn-primary">تعديل</td>
                                 <td><a href="delete_news_logic.php?id=<?php echo $row['post-id'];?>" class="btn btn-danger">حذف</td>

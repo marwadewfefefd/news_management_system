@@ -48,10 +48,8 @@
                     }
                     $newImageName=time().$imageName;//you can use also rand()
                      //  إنشاء مجلد uploads تلقائيًا إذا لم يكن موجوداً ---
-                    $target_dir = __DIR__ . '/uploads/';
-                    if (!file_exists($target_dir)) {
-                        mkdir($target_dir, 0777, true);
-                    }
+                    $target_dir = __DIR__ . '/../uploads/';
+                
                     $imagePath = $target_dir . $newImageName;
                    // $imagePath='uploads/'.$newImageName;
                     move_uploaded_file($imageTmp,$imagePath);
@@ -117,7 +115,7 @@
             </div>
             <div class="form-group">
             <label>صورة الخبر</label>
-            <img src="<?php echo 'uploads/'.$oldData['post-image'] ;?>" style="width:200px;height:150px;">
+            <img src="<?php echo '../uploads/'.$oldData['post-image'] ;?>" style="width:200px;height:150px;">
             <input type="file" class="form-control" name="news-image">
             </div>
             <div class="form-group">

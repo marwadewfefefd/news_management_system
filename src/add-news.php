@@ -28,10 +28,8 @@
                     
                     $newImageName=time().$imageName;//you can use also rand()
                     /////////////////
-                    $target_dir = __DIR__ . '/uploads/';
-                    if (!file_exists($target_dir)) {
-                        mkdir($target_dir, 0777, true);
-                    }
+                    $target_dir = __DIR__ . '/../uploads/';
+                  
                     $imagePath = $target_dir . $newImageName;
 
                     //////////////
