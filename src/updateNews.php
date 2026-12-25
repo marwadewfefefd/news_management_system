@@ -48,7 +48,7 @@
                     }
                     $newImageName=time().$imageName;//you can use also rand()
                      //  إنشاء مجلد uploads تلقائيًا إذا لم يكن موجوداً ---
-                    $target_dir = __DIR__ . '/../uploads/';
+                    $target_dir = __DIR__ . '/uploads/';
                 
                     $imagePath = $target_dir . $newImageName;
                    // $imagePath='uploads/'.$newImageName;
